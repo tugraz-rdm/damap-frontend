@@ -41,11 +41,13 @@ export class RepoComponent implements OnInit {
 
   @Output() repositoryToAdd = new EventEmitter<any>();
   @Output() repositoryToRemove = new EventEmitter<any>();
+  @Output() viewChangeRequest = new EventEmitter<
+    'primaryView' | 'secondaryView'
+  >();
 
   LoadingState = LoadingState;
   readonly datasetSource: any = DataSource;
 
-  selectedTabIndex = 0;
   selectedView: 'primaryView' | 'secondaryView' = 'primaryView';
 
   constructor(public store: Store<AppState>) {}
@@ -107,5 +109,10 @@ export class RepoComponent implements OnInit {
 
   onViewChange(view: 'primaryView' | 'secondaryView'): void {
     this.selectedView = view;
+  }
+
+  switchToSearch(): void {
+    this.selectedView = 'secondaryView';
+    this.viewChangeRequest.emit('secondaryView');
   }
 }

@@ -12,6 +12,10 @@ export class RepoInstructionComponent {
 
   selectedView: 'primaryView' | 'secondaryView' = 'primaryView';
 
+  setView(view: 'primaryView' | 'secondaryView'): void {
+    this.selectedView = view;
+  }
+
   onSelectionChange(view: 'primaryView' | 'secondaryView'): void {
     this.selectedView = view;
     this.emitSelection(view);
