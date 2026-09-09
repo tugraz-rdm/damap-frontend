@@ -133,6 +133,7 @@ describe('ConfigService', () => {
         scope: mockConfig.scope,
         responseType: 'code',
         showDebugInformation: isDevMode(),
+        requireHttps: mockConfig.env === 'PROD',
       });
 
       expect(mockOAuthService.setupAutomaticSilentRefresh).toHaveBeenCalled();

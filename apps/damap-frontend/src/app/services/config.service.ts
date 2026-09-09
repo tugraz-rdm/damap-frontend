@@ -65,6 +65,7 @@ export class ConfigService {
             oidc: true,
             scope: config.scope,
             showDebugInformation: isDevMode(),
+            requireHttps: config.env === 'PROD',
           };
           this.oauthService.configure(authConfig);
           this.oauthService.setupAutomaticSilentRefresh();
